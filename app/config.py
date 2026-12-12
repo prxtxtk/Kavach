@@ -41,6 +41,10 @@ DEFAULT_SETTINGS = {
     "photoscan_step": 0.01,
     "photoscan_iters": 200,
     "photoscan_size": 512,
+    "cloak_decoy": "coffee",
+    "cloak_eps_255": 16,
+    "cloak_iters": 300,
+    "cloak_vram_limit_gb": 0.0,
 }
 
 

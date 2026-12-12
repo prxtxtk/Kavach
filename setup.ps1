@@ -57,4 +57,6 @@ foreach ($f in @("trustmark_Q.yaml", "decoder_Q.ckpt", "encoder_Q.ckpt")) {
 }
 .venv\Scripts\python.exe -c "import sys; sys.path.insert(0, '.'); from app import watermark; watermark.get_tm(); print('TrustMark weights ready:', watermark.status())"
 
+.venv\Scripts\python.exe scripts\download_cloak_models.py
+
 Write-Host "`nSetup complete. Launch the app with:  .\start.ps1" -ForegroundColor Green

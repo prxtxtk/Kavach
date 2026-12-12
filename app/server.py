@@ -17,7 +17,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from PIL import Image
 
-from . import detectif, documents, imaging, messages, payments, photoscan, scamtalk, voice, watermark
+from . import aicloak, cloak_judge, detectif, documents, imaging, messages, payments, photoscan, scamtalk, voice, watermark
 from .config import DATA, STATIC, load_settings, save_settings
 
 app = FastAPI(title="Kavach (local prototype)", docs_url=None, redoc_url=None)
@@ -34,6 +34,7 @@ FEATURES = {
     "guardian": ("Working", "Family guardian link: a trusted person's phone gets an alarm when the call is flagged"),
     "msg_check": ("Working", "Scam message checker: highlights risky phrases and lookalike links in pasted SMS/WhatsApp/email text"),
     "upi_qr": ("Working", "UPI QR / payment-request checker: decodes the QR offline and flags scam patterns"),
+    "aicloak": ("Experimental", "fools held-out CLIP-L locally; did NOT fool Claude in our test; ChatGPT/Gemini/Grok must be tested by hand"),
     "photoguard": ("Experimental", "PhotoGuard encoder attack vs SD 1.5 inpainting only"),
     "transfer": ("Not implemented", "Transfer to independent models has not been established"),
     "metadata": ("Working", "EXIF/GPS removal with verification"),
@@ -50,6 +51,7 @@ FEATURES = {
 def status():
     return {"features": {k: {"status": v[0], "detail": v[1]} for k, v in FEATURES.items()},
             "gpu": photoscan.cuda_info(), "voice_model": voice.model_status(),
+            "aicloak": aicloak.status(),
             "photoscan_model": photoscan.pipe_status(), "watermark": watermark.status(),
             "detectif": {"configured": detectif.configured()}, "stt": scamtalk.status(), "settings": load_settings()}
 
@@ -531,6 +533,7 @@ def ps_protect(job: str, body: dict = Body(...)):
                 steps.append(f"watermark copy-id {wm_id} embedded")
             prep.save(d / "prepared.png")
             st["phase"] = "loading Stable Diffusion"
+            aicloak.unload(); cloak_judge.unload()
             photoscan.get_pipe()
             st["phase"] = "computing adversarial perturbation"
 
@@ -551,6 +554,72 @@ def ps_protect(job: str, body: dict = Body(...)):
         except Exception as e:
             traceback.print_exc()
             st.update({"state": "error", "error": _friendly(e)})
+        finally:
+            GPU_BUSY.release()
+
+    threading.Thread(target=work, daemon=True).start()
+    return {"started": True}
+
+
+@app.post("/api/photoscan/{job}/cloak")
+def ps_cloak(job: str, body: dict = Body(...)):
+    """Multi-model AI cloak (aimed at assistants such as ChatGPT/Gemini/Claude/Grok), then held-out judging."""
+    d = _job_dir(job)
+    if not GPU_BUSY.acquire(blocking=False):
+        raise HTTPException(409, "The GPU is busy with another job. Wait for it to finish.")
+    s = load_settings()
+    decoy = body.get("decoy", s["cloak_decoy"])
+    eps = float(body.get("eps_255", s["cloak_eps_255"])) / 255
+    iters = int(body.get("iters", s["cloak_iters"]))
+    true_label = (body.get("true_label") or "a person").strip()[:80]
+    recipient = (body.get("watermark_recipient") or "").strip()
+    use_red = bool(body.get("use_redacted")) and (d / "redacted.png").exists()
+    st = JOBS.setdefault(job, {})
+    st.update({"cloak_state": "running", "cloak_phase": "loading models", "cloak_progress": 0, "cloak_error": None})
+
+    def work():
+        try:
+            photoscan.unload()  # SD 1.5 needs ~3.5 GB; never hold both on a 4 GB GPU
+            base = Image.open(d / ("redacted.png" if use_red else "clean.png")).convert("RGB")
+            steps = ["metadata removed + orientation fixed", "redaction applied" if use_red else "no redaction"]
+            wm_id = None
+            if recipient:
+                st["cloak_phase"] = "embedding watermark"
+                base, wm_id = watermark.embed(base, recipient, job)
+                steps.append(f"watermark copy-id {wm_id} embedded")
+            st["cloak_phase"] = "computing multi-model cloak"
+
+            def prog(i, n, loss):
+                st["cloak_progress"] = i / n
+                st["cloak_loss"] = round(loss, 3)
+            out, info = aicloak.cloak(base, decoy=decoy, eps=eps, iters=iters, out_max=aicloak.OUT_MAX, progress=prog)
+            steps.append("multi-model cloak (last, so later steps don't wash it out)")
+            out.save(d / "cloaked.png")
+            cl = Image.open(d / "cloaked.png").convert("RGB")
+            ref = aicloak._fit(base, aicloak.OUT_MAX)  # same size the cloak was written at
+            ref.save(d / "cloak_before.png")
+            sur = aicloak.surrogate_scores(cl, ref, decoy)
+            aicloak.unload()
+            st["cloak_phase"] = "testing with held-out AI judges"
+            variants = {"before": ref, "cloaked_png": cl, "cloaked_jpeg_q70": photoscan.jpeg(cl, 70),
+                        "cloaked_resize_50pct": photoscan.resize_roundtrip(cl, 0.5)}
+            for k, v in variants.items():
+                v.save(d / f"cloakv_{k}.png")
+            jr = cloak_judge.judge(variants, true_label, decoy)
+            cloak_judge.unload()
+            res = {"cloak": info, "order": steps, "watermark_id": wm_id, "surrogate_whitebox": sur, "heldout": jr,
+                   "visual_change": photoscan.metrics(ref, cl),
+                   "limits": "Judges are local open models never used to build the cloak. Passing them is evidence of "
+                             "transfer, not proof: test ChatGPT/Gemini/Claude/Grok yourself with a non-private photo. "
+                             "In our own test Claude still recognised the cloaked astronaut."}
+            if wm_id:
+                res["watermark_after_cloak"] = watermark.decode(cl)
+            (d / "cloak.json").write_text(json.dumps(res, indent=2))
+            st.update({"cloak_state": "done", "cloak_phase": "done", "cloak_progress": 1, "cloak_result": res})
+        except Exception as e:
+            traceback.print_exc()
+            st.update({"cloak_state": "error", "cloak_error": _friendly(e)})
+            aicloak.unload(); cloak_judge.unload()
         finally:
             GPU_BUSY.release()
 
@@ -582,6 +651,7 @@ def ps_evaluate(job: str, body: dict = Body(...)):
 
     def work():
         try:
+            aicloak.unload(); cloak_judge.unload()
             size = load_settings()["photoscan_size"]
             prep = Image.open(d / "prepared.png").convert("RGB")
             prot_file = Image.open(d / "protected.png").convert("RGB")  # the SAVED, exported file
@@ -637,7 +707,7 @@ def ps_evaluate(job: str, body: dict = Body(...)):
 def ps_export(job: str, which: str = "protected", fmt: str = "png"):
     d = _job_dir(job)
     src = {"protected": "protected.png", "clean": "clean.png", "redacted": "redacted.png",
-           "watermarked": "watermarked.png"}.get(which)
+           "watermarked": "watermarked.png", "cloaked": "cloaked.png"}.get(which)
     if not src or not (d / src).exists():
         raise HTTPException(404, "Nothing to export yet")
     im = Image.open(d / src).convert("RGB")
@@ -653,7 +723,7 @@ def ps_verify_export(job: str, which: str = "protected", fmt: str = "png"):
     """Re-open the exact bytes we export and list what metadata remains."""
     d = _job_dir(job)
     src = {"protected": "protected.png", "clean": "clean.png", "redacted": "redacted.png",
-           "watermarked": "watermarked.png"}.get(which)
+           "watermarked": "watermarked.png", "cloaked": "cloaked.png"}.get(which)
     if not src or not (d / src).exists():
         raise HTTPException(404)
     f = "JPEG" if fmt.lower() in ("jpg", "jpeg") else "PNG"
@@ -711,6 +781,7 @@ def ps_delete(job: str, include_original: bool = False):
 @app.post("/api/photoscan/unload")
 def ps_unload():
     photoscan.unload()
+    aicloak.unload(); cloak_judge.unload()
     return {"unloaded": True, "gpu": photoscan.cuda_info()}
 
 

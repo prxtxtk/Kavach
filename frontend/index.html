@@ -277,9 +277,9 @@
     </div>
   </div>
 <details class="card" open>
-  <summary><h2>Try it: protect a photo (PhotoGuard) <span class="badge" data-feature="photoguard"></span></h2></summary>
-  <div class="note">PhotoScan adds <b>adversarial perturbations</b> (not encryption): small, calculated pixel changes aimed at <b>one specific AI editor</b> (Stable Diffusion 1.5 inpainting, using the PhotoGuard encoder attack).
-    The output is an ordinary image file. It cannot detect AI access or blur itself, and protection against other models is <b>not established</b>.</div>
+  <summary><h2>Try it: AI cloak and PhotoGuard <span class="badge" data-feature="photoguard"></span></h2></summary>
+  <div class="note"><b>AI cloak</b> targets how AI assistants interpret a photo. <b>PhotoGuard</b> targets Stable Diffusion 1.5 inpainting only.
+    Both make small pixel changes. Neither guarantees protection. The local judges cannot predict how a particular assistant will respond.</div>
   <div class="card">
     <h2>1. Select a photo <span class="badge" data-feature="metadata"></span></h2>
     <input type="file" id="psFile" accept="image/*"> <span id="psJob" class="small muted"></span>
@@ -295,7 +295,22 @@
         <label class="check inline"><input type="checkbox" id="useRed"> use redacted version for next steps</label></div>
     </div>
     <div class="card">
-      <h2>3. Apply adversarial protection <span class="badge" data-feature="photoguard"></span></h2>
+      <h2>3. AI cloak — make AI assistants misread the photo <span class="badge" data-feature="aicloak"></span></h2>
+      <p class="small">Computes changes that make an ensemble of four open vision encoders (OpenAI CLIP B/16 &amp; B/32, LAION CLIP B/32, Google SigLIP) see a <b>decoy</b> instead of your photo.
+        Closed assistants use similar encoders, so the effect often carries over. Runs in ~1 GB GPU memory (fits a 4 GB RTX 3050) or on CPU (slower).</p>
+      <div class="row">
+        <label>What the photo really shows <input id="ckTrue" value="a person" placeholder="e.g. a woman smiling"></label>
+        <label>Decoy (what AI should see) <select id="ckDecoy"><option value="coffee" selected>A cup of coffee</option><option value="cat">A cat</option><option value="rocket">A rocket launch</option><option value="none">No decoy (weaker)</option></select></label>
+        <label>Strength <select id="ckEps"><option value="8">Light ±8/255 (least visible, weaker)</option><option value="16" selected>Standard ±16/255 (texture-masked)</option><option value="24">Strong ±24/255 (more visible)</option></select></label>
+        <label>Steps <select id="ckIters"><option value="300" selected>300 (~1 min GPU)</option><option value="600">600 (~2 min GPU)</option></select></label>
+        <label>Recipient watermark (optional) <input id="ckWm" placeholder="e.g. Cousin Ravi — label only"></label>
+      </div>
+      <button id="btnCloak">Cloak photo</button>
+      <div class="progress hidden" id="ckProg"><div></div><span></span></div>
+      <div id="ckOut"></div>
+    </div>
+    <div class="card">
+      <h2>4. Apply adversarial protection (PhotoGuard) <span class="badge" data-feature="photoguard"></span></h2>
       <div class="row">
         <label>Strength preset <select id="psIters"><option value="200" selected>Quick (200 steps, ~1 min)</option><option value="1000">Thorough (1000 steps, ~4 min)</option></select></label>
         <label>Budget ε <select id="psEps"><option value="0.03">±4/255 (subtle)</option><option value="0.06" selected>±8/255 (PhotoGuard default)</option><option value="0.1">±13/255 (stronger, more visible)</option></select></label>
@@ -307,7 +322,7 @@
       <div id="psProtOut"></div>
     </div>
     <div class="card">
-      <h2>4. Test: does the AI edit get disrupted?</h2>
+      <h2>5. Test: does the AI edit get disrupted?</h2>
       <p class="small">Same model, prompt, mask, seed and settings for every row. The protected rows use the <b>saved PNG file</b> re-opened from disk, plus transformed copies.</p>
       <div class="row">
         <label style="flex:2">Edit prompt (what a misuser might ask for) <input id="evPrompt" value="a person in a prison cell, photo"></label>
@@ -327,8 +342,10 @@
       <div id="evOut"></div>
     </div>
     <div class="card">
-      <h2>5. Export</h2>
+      <h2>6. Export</h2>
       <div class="row">
+        <button class="ghost" data-export="cloaked:png">AI-cloaked PNG</button>
+        <button class="ghost" data-export="cloaked:jpg">AI-cloaked JPEG</button>
         <button class="ghost" data-export="protected:png">Protected PNG</button>
         <button class="ghost" data-export="protected:jpg">Protected JPEG</button>
         <button class="ghost" data-export="clean:png">Metadata-cleaned only (no protection)</button>

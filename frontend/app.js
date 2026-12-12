@@ -713,7 +713,7 @@ $('psFile').onchange = async () => {
     const r = await api('/api/photoscan/upload', { method: 'POST', body: fd });
     job = r.job; $('psJob').textContent = 'job ' + job;
     $('psMeta').innerHTML = '<b>Metadata in your original:</b> ' + metaTable(r.metadata_before) + '<br>Original file is kept unchanged on this laptop until you delete it.';
-    $('psWork').classList.remove('hidden'); $('psProtOut').innerHTML = ''; $('evOut').innerHTML = ''; boxes = [];
+    $('psWork').classList.remove('hidden'); $('ckOut').innerHTML = ''; $('psProtOut').innerHTML = ''; $('evOut').innerHTML = ''; boxes = [];
     loadRedCanvas('clean.png');
   } catch (e) { $('psMeta').innerHTML = `<span class="st-bad">Invalid image: ${esc(e.message)}</span>`; }
 };
@@ -770,6 +770,42 @@ function showProtect(r) {
       encoder loss ${p.loss_start} → ${p.loss_end} · visual change: PSNR ${v.psnr_db} dB, SSIM ${v.ssim} (describes visibility only, not protection)<br>
       Processing order: ${r.order.map(esc).join(' → ')}
       ${r.watermark_id ? `<br>Watermark ${r.watermark_id} after perturbation: ${r.watermark_after_perturbation.decoded && r.watermark_after_perturbation.copy_id === r.watermark_id ? '<span class="st-ok">still decodes</span>' : '<span class="st-bad">NOT decoded</span>'}` : ''}</p>`;
+}
+
+$('btnCloak').onclick = async () => {
+  try {
+    await postJSON(`/api/photoscan/${job}/cloak`, { true_label: $('ckTrue').value, decoy: $('ckDecoy').value,
+      eps_255: +$('ckEps').value, iters: +$('ckIters').value, watermark_recipient: $('ckWm').value, use_redacted: $('useRed').checked });
+  } catch (e) { return alert(e.message); }
+  $('btnCloak').disabled = true; $('ckProg').classList.remove('hidden'); $('ckOut').innerHTML = '';
+  await pollUntil(async () => {
+    const s = await api(`/api/photoscan/${job}/progress`);
+    $('ckProg').querySelector('div').style.width = ((s.cloak_progress || 0) * 100) + '%';
+    $('ckProg').querySelector('span').textContent = `${s.cloak_phase || ''} ${s.cloak_progress ? Math.round(s.cloak_progress * 100) + '%' : ''}`;
+    if (s.cloak_state === 'error') { $('ckOut').innerHTML = `<p class="st-bad">${esc(s.cloak_error)}</p>`; return true; }
+    if (s.cloak_state === 'done') { showCloak(s.cloak_result); return true; }
+    return false;
+  });
+  $('btnCloak').disabled = false; $('ckProg').classList.add('hidden');
+};
+const CK_LABELS = { before: 'Before cloak', cloaked_png: 'Cloaked (saved PNG)', cloaked_jpeg_q70: 'Cloaked → JPEG q70', cloaked_resize_50pct: 'Cloaked → resized 50% & back' };
+function showCloak(r) {
+  const c = r.cloak, h = r.heldout;
+  const cells = Object.entries(h.results).map(([k, x]) => {
+    const fooled = k !== 'before' && x.p_true < 0.5;
+    return `<div class="evcell"><b>${CK_LABELS[k] || k}</b><img src="${fileUrl('cloakv_' + k + '.png')}">
+      CLIP-L/14 thinks: <b>${esc(x.top_label)}</b> (${Math.round(x.p_top * 100)}%)<br>
+      P("${esc(h.true_label)}") = <b>${Math.round(x.p_true * 100)}%</b>${x.p_decoy !== null ? ` · P(decoy) = ${Math.round(x.p_decoy * 100)}%` : ''}<br>
+      BLIP caption: <i>${esc(x.caption)}</i><br>
+      ${k === 'before' ? '<span class="muted">reference</span>' : fooled ? '<span class="st-ok">held-out judge misreads it</span>' : '<span class="st-bad">held-out judge still recognises it</span>'}</div>`;
+  }).join('');
+  $('ckOut').innerHTML = `<p class="small">Real processing: ${c.iters} steps in <b>${c.seconds}s</b> on ${c.device.toUpperCase()}${c.peak_vram_gb ? ` (peak ${c.peak_vram_gb} GB GPU memory)` : ''} ·
+    budget ±${c.eps_255}/255 max, average ±${c.mean_budget_255}/255 · output ${c.out_size.join('×')} · visual change PSNR ${r.visual_change.psnr_db} dB, SSIM ${r.visual_change.ssim}<br>
+    Order: ${r.order.map(esc).join(' → ')}
+    ${r.watermark_id ? `<br>Watermark ${r.watermark_id} after cloak: ${r.watermark_after_cloak.decoded && r.watermark_after_cloak.copy_id === r.watermark_id ? '<span class="st-ok">still decodes</span>' : '<span class="st-bad">NOT decoded</span>'}` : ''}</p>
+    <p class="small">Judges below were <b>never used to build the cloak</b> (${h.judges.map(esc).join(', ')}).</p>
+    <div class="evgrid">${cells}</div>
+    <p class="note warn small">${esc(r.limits)}</p>`;
 }
 
 $('btnEval').onclick = async () => {
