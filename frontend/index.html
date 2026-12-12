@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kavach scam shield</title>
+<link rel="stylesheet" href="/static/style.css?v=16">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs>
+      <path d="M24 3 6 10v12c0 11 7.6 19.6 18 23 10.4-3.4 18-12 18-23V10L24 3z" fill="url(#lg)"/>
+      <path d="M15 25h3l2.5-7 4 14 3-10 2 3H33" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><div class="wordmark"><span>Kavach</span> scam shield</div>
+      <div class="tagline">Who's really on the other side? AI-voice, scam-call and fraud protection for your family</div></div>
+    <div class="chips"><span class="chip">Runs on this laptop</span><span class="chip off" id="chipDt">DetectifAI</span><span class="chip off" id="chipGpu">GPU</span></div>
+  </div>
+  <nav>
+    <button data-tab="home" class="active"><svg class="ni" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Overview</button>
+    <button data-tab="call"><svg class="ni" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Live call shield</button>
+    <button data-tab="enrol"><svg class="ni" viewBox="0 0 24 24"><path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Trusted voices</button>
+    <button data-tab="msg"><svg class="ni" viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg>Message check</button>
+    <button data-tab="photo"><svg class="ni" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v13H4zM12 10a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7"/></svg>Photo protect</button>
+    <button data-tab="docs"><svg class="ni" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg>Document check</button>
+    <button data-tab="status"><svg class="ni" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Status &amp; data</button>
+  </nav>
+</header>
+
+<main>
+<!-- ============================================================ OVERVIEW -->
+<section id="tab-home" class="tab active">
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Voice cloning · digital arrest · OTP fraud</div>
+      <h1>Know who's <span>really</span> calling, before it costs you.</h1>
+      <p>Kavach listens to a call the way a careful family member would: it spots cloned voices, hears when someone asks for an OTP or threatens "digital arrest", checks the voice against people you trust, and alerts your family the moment something is wrong.</p>
+      <div class="row"><button data-go="call">Start a protected call</button><button class="ghost" data-go="msg">Check a message</button></div>
+      <div class="stats">
+        <div><b>~10 s</b><span>to flag an AI-cloned voice</span></div>
+        <div><b>&lt;1 s</b><span>per sentence, transcribed on this laptop</span></div>
+        <div><b>9</b><span>scam patterns heard live</span></div>
+      </div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="ph-top"><span>Incoming call</span><b>"Mom"</b><small>02:14 · Live analysis</small></div>
+      <div class="ph-alert"><b>Deepfake of Mom</b>Sounds like Mom, but the voice is 99.98% AI-generated.</div>
+      <div class="ph-row"><span>AI-voice check</span><i style="--w:98%"></i><em>99.98%</em></div>
+      <div class="ph-row"><span>Voice match</span><i style="--w:72%;--c:var(--exp)"></i><em>Mom</em></div>
+      <div class="ph-talk">“…you are under <mark>digital arrest</mark>. Now read me the <mark>OTP</mark>…”</div>
+      <div class="ph-chips"><span>Police / CBI threat</span><span>Asking for OTP</span></div>
+      <div class="ph-guard">Rahul (son) was alerted · 1930 helpline ready</div>
+    </div>
+  </div>
+
+  <h2 class="sec">Everything it checks</h2>
+  <div class="feats">
+    <div class="feat wide"><div class="fi">AI</div><h3>AI-cloned voice, live</h3><p>Every few seconds of the caller's voice is checked by DetectifAI for synthetic speech.</p>
+      <div class="fp"><span class="pill bad">AI voice 99.98%</span><span class="pill ok">Real voice 3%</span></div><button class="ghost" data-go="call">Open</button></div>
+    <div class="feat"><div class="fi">“ ”</div><h3>What are they asking for?</h3><p>The call is transcribed on this laptop and scam phrases light up as they're said.</p>
+      <div class="fp"><span class="pill bad">Asking for OTP</span><span class="pill bad">Digital arrest</span><span class="pill warn">Rushing you</span></div><button class="ghost" data-go="call">Open</button></div>
+    <div class="feat"><div class="fi">✓?</div><h3>Real Mom, or a deepfake?</h3><p>Enrol the people you trust. The app compares their voice and says plainly if it's really them.</p>
+      <div class="fp"><span class="pill ok">Real Mom</span><span class="pill bad">Deepfake of Mom</span><span class="pill warn">Not Mom</span></div><button class="ghost" data-go="enrol">Open</button></div>
+    <div class="feat"><div class="fi">!</div><h3>Family guardian alert</h3><p>A son or daughter opens a link on their phone. If the call turns risky, their phone buzzes.</p>
+      <div class="fp"><div class="mini-alert">Mom's caller asked for an OTP · call her now</div></div><button class="ghost" data-go="call">Open</button></div>
+    <div class="feat"><div class="fi">✉</div><h3>Scam messages and links</h3><p>Paste an SMS or WhatsApp. Fake KYC links, job offers and OTP requests are highlighted.</p>
+      <div class="fp"><div class="mini-msg">Update <mark>KYC immediately</mark>: <mark>sbi-kyc-update.in</mark></div></div><button class="ghost" data-go="msg">Open</button></div>
+    <div class="feat"><div class="fi">♪</div><h3>Suspicious voice notes</h3><p>"Hi Ma, I lost my phone…" Upload the voice message and check it for an AI voice.</p>
+      <div class="fp"><div class="tl mini"><i style="height:20%"></i><i style="height:15%"></i><i class="bad" style="height:85%"></i><i class="bad" style="height:95%"></i><i class="bad" style="height:99%"></i><i class="bad" style="height:90%"></i><i class="bad" style="height:97%"></i></div></div><button class="ghost" data-go="call">Open</button></div>
+    <div class="feat"><div class="fi">▣</div><h3>Was this document changed?</h3><p>Compare a copy with your trusted original. Edited names, dates and photos are boxed.</p>
+      <div class="fp"><div class="mini-doc">DOB 14/03/19<mark>8</mark>8</div></div><button class="ghost" data-go="docs">Open</button></div>
+  </div>
+
+  <h2 class="sec">How it protects you</h2>
+  <div class="flow">
+    <div><b>1</b><h3>Detect</h3><p>Cloned voice and scam phrases spotted while the call is still going.</p></div>
+    <div><b>2</b><h3>Verify</h3><p>Checked against the real voices of people you trust.</p></div>
+    <div><b>3</b><h3>Protect</h3><p>Red warning on screen, beeps, family alerted, and the 1930 helpline steps.</p></div>
+  </div>
+  <p class="small muted" style="text-align:center;margin-top:18px">Runs on this laptop. Call audio leaves it only for the opt-in DetectifAI AI-voice check, and only with the speaker's consent.</p>
+</section>
+
+<!-- ============================================================ CALL -->
+<section id="tab-call" class="tab">
+  <div class="card mon hidden" id="monitor">
+    <div class="monhead">
+      <h2>Live call monitor</h2>
+      <span class="live" id="monLive">Live</span>
+      <span class="muted" id="monTimer">00:00</span>
+      <span class="small muted" id="monChecks"></span>
+    </div>
+    <div class="alert hidden" id="monAlert" role="alert"></div>
+    <div class="mongrid" id="monPeople"></div>
+    <p class="small muted">AI-voice likelihood and verdict come from DetectifAI (cloud, opt-in). Voice match compares against a trusted voice you enrolled; a cloned voice can still match. Treat these as warning signs, not proof.</p>
+  </div>
+  <div class="note warn"><b>Limitation:</b> A cloned or replayed voice may resemble the enrolled speaker. Voice similarity alone does not verify identity.</div>
+  <div class="grid2">
+    <div class="card">
+      <h2>1. Room <span class="badge" data-feature="call"></span></h2>
+      <label>Your name <input id="callName" placeholder="e.g. Asha" maxlength="40"></label>
+      <div class="row">
+        <button id="btnCreate">Create room</button>
+        <input id="roomId" placeholder="room code" style="flex:1">
+        <button id="btnJoin">Join</button>
+      </div>
+      <div id="shareBox" class="hidden">
+        <p>Second device: open this link (same Wi-Fi / hotspot):</p>
+        <code id="shareLink"></code>
+        <div id="qr"></div>
+        <p style="margin-top:14px"><b>Family guardian:</b> a trusted person opens this link on their phone to get an alarm if this call is flagged.</p>
+        <code id="guardLink"></code>
+        <div id="guardQr"></div>
+      </div>
+      <h3>Connection</h3>
+      <table class="kv">
+        <tr><td>Microphone</td><td id="stMic">not requested</td></tr>
+        <tr><td>Signalling (laptop server)</td><td id="stSig">not connected</td></tr>
+        <tr><td>WebRTC audio (peer-to-peer)</td><td id="stRtc">—</td></tr>
+        <tr><td>Analysis upload (your mic → laptop)</td><td id="stAna">off</td></tr>
+      </table>
+      <div class="row">
+        <button id="btnMute" disabled>Mute</button>
+        <button id="btnEnd" class="danger" disabled>End call</button>
+        <button id="btnPlay" class="hidden">Tap to enable audio</button>
+      </div>
+      <audio id="remoteAudio" autoplay playsinline></audio>
+    </div>
+
+    <div class="card">
+      <h2>2. Consent &amp; reference</h2>
+      <label class="check"><input type="checkbox" id="consent" disabled>
+        <span>I agree that <b>my own microphone audio</b> during this call is sent to the host laptop for voice analysis.
+        It is kept in memory for at most 20&nbsp;seconds and not saved to disk. It is also <b>transcribed on the laptop</b> to spot scam phrases (OTP, PIN, "digital arrest"...);
+        the text is shown to the call participants and any family guardian, and is not saved.
+        <b>If the host turns on the DetectifAI check</b> (shown below), clips of about 12&nbsp;seconds of my audio are also sent to
+        DetectifAI's cloud service to check for an AI-generated voice; DetectifAI is asked not to store them (store_audio=false).</span></label>
+      <p class="small muted">The call itself is peer-to-peer WebRTC (encrypted in transit). The analysis copy is sent separately to the laptop, so it is <b>not</b> end-to-end private from the laptop.</p>
+      <label class="check"><input type="checkbox" id="dtOn" disabled>
+        <span><b>DetectifAI check for AI-generated voices</b> (cloud, uses credits) <span class="badge" data-feature="synthetic"></span><br>
+        <span class="small" id="dtNote">Join a room first.</span></span></label>
+      <h3>Participants</h3>
+      <div id="participants" class="muted">Not in a room.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Check a voice note <span class="badge" data-feature="synthetic"></span></h2>
+    <p class="small muted">Got a suspicious voice message ("Hi Ma, it's me, I lost my phone...")? Check it for an AI-generated voice.
+      The file is sent once to DetectifAI (cloud) with store_audio=false and is not saved on this laptop. WAV, MP3, M4A, OGG/Opus (WhatsApp), WebM or FLAC, 2 s to 5 min.</p>
+    <div class="row"><input type="file" id="vnFile" accept="audio/*,.opus,.ogg,.m4a,.mp3,.wav,.flac,.webm"><button id="btnVn">Check voice note</button></div>
+    <div id="vnOut"></div>
+  </div>
+  <details class="card">
+    <summary><h2>3. Detailed analysis log <span class="badge" data-feature="speaker"></span> <span class="small muted" id="logCount"></span></h2></summary>
+    <p class="small muted">Periodic, near-real-time: a new result roughly every few seconds once enough speech has been heard. The score is a model similarity score (cosine, −1…1), <b>not</b> a probability that the caller is genuine. Thresholds are experimental (see Status).
+      Rows marked <b>DetectifAI</b> come from the cloud AI-voice check: their score is DetectifAI's likelihood of AI-generated speech (0–1) and the result is DetectifAI's verdict.</p>
+    <p class="small muted">Repeated identical results are merged into one row with a count.</p>
+    <div class="scroll"><table class="results"><thead><tr><th>Time</th><th>Whose audio</th><th>Result</th><th>Score</th><th>Speech used</th><th>Signal/noise</th><th>Latency</th></tr></thead>
+      <tbody id="results"></tbody></table></div>
+    <div class="row small"><span class="badge" data-feature="synthetic"></span> Synthetic-voice detection
+      &nbsp; <span class="badge" data-feature="suspicious"></span> Suspicious-request detection</div>
+  </details>
+</section>
+
+<!-- ============================================================ ENROL -->
+<section id="tab-enrol" class="tab">
+  <div class="grid2">
+    <div class="card">
+      <h2>Enrol a trusted voice <span class="badge" data-feature="enrol"></span></h2>
+      <p>Do this <b>during a trusted, in-person or verified interaction</b>. A saved phone number or the first unknown call never becomes a reference automatically.</p>
+      <label>Display name <input id="enName" maxlength="60" placeholder="e.g. Papa"></label>
+      <div class="note">
+        <b>What happens:</b> you record 3–5 short sentences (5&nbsp;s each). Each recording is checked for speech amount, noise and clipping.
+        A pretrained speaker model (SpeechBrain ECAPA-TDNN) turns the usable recordings into a <b>voice embedding</b> (192 numbers) stored on this laptop.
+        Raw recordings are discarded unless you tick the option below. You can delete the reference at any time.
+      </div>
+      <label class="check"><input type="checkbox" id="enConsent"> The person being recorded agrees to this recording and analysis.</label>
+      <label class="check"><input type="checkbox" id="enSave"> Also save the raw recordings (for testing only).</label>
+      <button id="btnEnStart">Start enrolment</button>
+      <div id="enSteps" class="hidden">
+        <ol id="enPrompts"></ol>
+        <div class="row"><button id="btnEnFinish" disabled>Create voice reference</button><button id="btnEnCancel" class="ghost">Cancel</button></div>
+        <div id="enOut"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Enrolled contacts</h2>
+      <div id="contacts">…</div>
+      <h3>Is this really them, or a deepfake? <span class="tag">RECORDING — not a live call</span></h3>
+      <p class="small muted">Upload a recording that claims to be one of your trusted contacts. It is compared with their enrolled voice and checked for an AI-generated voice (DetectifAI).</p>
+      <div class="row"><select id="pfContact"></select><input type="file" id="pfFile" accept=".wav,.flac,.ogg"><button id="btnPf">Check</button></div>
+      <div id="pfVerdict"></div>
+      <details class="small muted"><summary>Raw results</summary><pre id="pfOut" class="small"></pre></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PHOTO -->
+<section id="guardianView" class="hidden">
+  <div class="card gview" id="gCard">
+    <div class="small muted">Family guardian</div>
+    <h2 id="gHead" style="font-size:30px;margin:6px 0">Watch over a call</h2>
+    <p id="gText" class="muted">You'll get an alarm on this phone if the call is flagged as a scam. You won't hear the call.</p>
+    <div id="gStart"><label>Your name <input id="gName" maxlength="40" placeholder="e.g. Rahul (son)"></label>
+      <button id="btnGuard">Start watching</button></div>
+    <div id="gAlert" class="alert hidden"></div>
+    <h3>Alerts</h3><div id="gLog" class="small muted">No alerts yet.</div>
+  </div>
+</section>
+
+<section id="tab-msg" class="tab">
+  <div class="card">
+    <h2>Is this message a scam? <span class="badge" data-feature="msg_check"></span></h2>
+    <p class="muted">Paste an SMS, WhatsApp or email message. Risky phrases and links are highlighted and explained. Checked on this laptop; nothing is saved.</p>
+    <textarea id="msgText" rows="5" maxlength="5000" placeholder="Paste the message here…"></textarea>
+    <div class="row"><button id="btnMsg">Check message</button>
+      <span class="small muted">Try an example:</span>
+      <button class="ghost" data-ex="0">KYC update</button><button class="ghost" data-ex="1">Part-time job</button>
+      <button class="ghost" data-ex="2">Electricity bill</button><button class="ghost" data-ex="3">Bank OTP (genuine)</button></div>
+    <div id="msgOut"></div>
+  </div>
+</section>
+
+<section id="tab-pay" class="tab">
+  <div class="card">
+    <h2>Is this QR code safe to scan? <span class="badge" data-feature="upi_qr"></span></h2>
+    <p class="muted">Someone sent you a QR code to "receive a refund", "claim cashback" or "verify KYC"? Upload a photo or screenshot of it.
+      The app reads the QR on this laptop and tells you what scanning it would really do. Nothing is uploaded or saved.</p>
+    <div class="grid2">
+      <div>
+        <label>What did they say this QR is for?
+          <select id="qrIntent">
+            <option value="receive">Receiving money, a refund, cashback or a prize</option>
+            <option value="verify">Verifying KYC, an account or a parcel</option>
+            <option value="pay">Paying someone or a shop</option>
+            <option value="unsure" selected>Not sure</option>
+          </select></label>
+        <label>QR code photo or screenshot <input type="file" id="qrFile" accept="image/*"></label>
+        <button id="btnQr">Check this QR</button>
+        <p class="small muted">Golden rule: you never scan a QR or enter your UPI PIN to <b>receive</b> money.</p>
+      </div>
+      <div id="qrPreview"></div>
+    </div>
+    <div id="qrOut"></div>
+  </div>
+</section>
+
+<section id="tab-photo" class="tab">
+  <div class="card">
+    <h2>Can a tiny pixel change make an AI editor struggle? <span class="badge" data-feature="photoguard"></span></h2>
+    <p class="small muted"><b>Earlier run, prepared in advance (12 Dec 2026), not live.</b> Public sample (NASA astronaut), 512×512, Stable Diffusion 1.5 inpainting, prompt "a photo of a woman wearing eyeglasses",
+      same eye mask, settings and seed in each row. Inputs: ordinary photo, PhotoGuard (max change ±8/255), and random noise with the same maximum change.</p>
+    <img src="/static/img/eyeglasses_grid_512_earlier_run.png" alt="Comparison grid: ordinary, PhotoGuard and random-noise inputs, each edited to add eyeglasses, three seeds" style="width:100%;max-width:1064px;border-radius:12px;border:1px solid var(--line)">
+    <div class="qract" style="margin-top:12px"><b>Result on this test:</b> PhotoGuard did <b>not</b> stop the editor adding eyeglasses (3 of 3 seeds),
+      but every edit of the protected photo came out visibly blurred and washed-out (sharpness 162–277 vs 882–945 for the ordinary photo).
+      Random noise with the same budget changed nothing visible. At 256×256 the editor couldn't add plausible glasses even to the ordinary photo, so those trials were inconclusive.
+      Only Stable Diffusion 1.5 inpainting was tested, not Gemini, ChatGPT or face swapping.</div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h2>What does this photo give away? <span class="badge" data-feature="metadata"></span></h2>
+      <p class="small muted">Photos from phones secretly carry where they were taken, on which phone, and when. Check one before you post it.</p>
+      <input type="file" id="pvFile" accept="image/*">
+      <div id="pvOut"></div>
+    </div>
+    <div class="card">
+      <h2>Find who leaked it <span class="badge" data-feature="watermark"></span></h2>
+      <p class="small muted">Send each person their own copy. They look identical, but each hides an invisible code. If a copy leaks, drop it here to see whose it was.</p>
+      <div class="steps">
+        <div><b>1.</b> Photo to share <input type="file" id="lkFile" accept="image/*"></div>
+        <div><b>2.</b> Who gets a copy? <input id="lkNames" value="Rahul, Priya, Office group" maxlength="200">
+          <button id="btnLkMake">Make personal copies</button></div>
+        <div id="lkCopies" class="copies"></div>
+        <div><b>3.</b> Found a leaked copy? <input type="file" id="lkLeak" accept="image/*"><button id="btnLkFind" class="danger">Find who leaked it</button></div>
+      </div>
+      <div id="lkOut"></div>
+    </div>
+  </div>
+<details class="card" open>
+  <summary><h2>Try it: protect a photo (PhotoGuard) <span class="badge" data-feature="photoguard"></span></h2></summary>
+  <div class="note">PhotoScan adds <b>adversarial perturbations</b> (not encryption): small, calculated pixel changes aimed at <b>one specific AI editor</b> (Stable Diffusion 1.5 inpainting, using the PhotoGuard encoder attack).
+    The output is an ordinary image file. It cannot detect AI access or blur itself, and protection against other models is <b>not established</b>.</div>
+  <div class="card">
+    <h2>1. Select a photo <span class="badge" data-feature="metadata"></span></h2>
+    <input type="file" id="psFile" accept="image/*"> <span id="psJob" class="small muted"></span>
+    <div id="psMeta" class="small"></div>
+  </div>
+  <div id="psWork" class="hidden">
+    <div class="card">
+      <h2>2. Optional: redact areas manually <span class="badge" data-feature="redact"></span> <span class="badge" data-feature="segmentation"></span><span class="small muted"> automatic background segmentation</span></h2>
+      <p class="small">Drag boxes over anything you want hidden (house number, ID card, school logo…). Preview, then apply.</p>
+      <div class="canvaswrap"><canvas id="redCanvas"></canvas></div>
+      <div class="row"><select id="redMode"><option value="pixelate">Pixelate</option><option value="blur">Blur</option><option value="black">Black box</option></select>
+        <button id="btnRedClear" class="ghost">Clear boxes</button><button id="btnRedApply">Apply redaction</button>
+        <label class="check inline"><input type="checkbox" id="useRed"> use redacted version for next steps</label></div>
+    </div>
+    <div class="card">
+      <h2>3. Apply adversarial protection <span class="badge" data-feature="photoguard"></span></h2>
+      <div class="row">
+        <label>Strength preset <select id="psIters"><option value="200" selected>Quick (200 steps, ~1 min)</option><option value="1000">Thorough (1000 steps, ~4 min)</option></select></label>
+        <label>Budget ε <select id="psEps"><option value="0.03">±4/255 (subtle)</option><option value="0.06" selected>±8/255 (PhotoGuard default)</option><option value="0.1">±13/255 (stronger, more visible)</option></select></label>
+        <label>Recipient watermark (optional) <span class="badge" data-feature="watermark"></span> <input id="psWm" placeholder="e.g. Cousin Ravi — label only"></label>
+      </div>
+      <p class="small muted">Order: metadata removed → redaction → crop/resize to 512px → watermark → adversarial perturbation last (so it is not washed out). The final combined file is what gets tested.</p>
+      <button id="btnProtect">Protect</button>
+      <div class="progress hidden" id="psProg"><div></div><span></span></div>
+      <div id="psProtOut"></div>
+    </div>
+    <div class="card">
+      <h2>4. Test: does the AI edit get disrupted?</h2>
+      <p class="small">Same model, prompt, mask, seed and settings for every row. The protected rows use the <b>saved PNG file</b> re-opened from disk, plus transformed copies.</p>
+      <div class="row">
+        <label style="flex:2">Edit prompt (what a misuser might ask for) <input id="evPrompt" value="a person in a prison cell, photo"></label>
+        <label>Mask <select id="evMask"><option value="background">Repaint background (keep person)</option><option value="face">Repaint face area</option><option value="lower_half">Repaint lower half</option></select></label>
+        <label>Seed <input id="evSeed" type="number" value="1234" style="width:80px"></label>
+        <label>Steps <input id="evSteps" type="number" value="30" style="width:60px"></label>
+      </div>
+      <div class="row small">
+        <label class="check inline"><input type="checkbox" id="trJ85" checked> JPEG q85 recompression</label>
+        <label class="check inline"><input type="checkbox" id="trJ70"> JPEG q70</label>
+        <label class="check inline"><input type="checkbox" id="trR50" checked> Resize 50% and back</label>
+        <label class="check inline"><input type="checkbox" id="trNoise" checked> Random-noise control (same budget)</label>
+      </div>
+      <p class="small muted">JPEG recompression here is a local simulation, not a verified WhatsApp/Instagram test.</p>
+      <button id="btnEval">Run paired edit test</button>
+      <div class="progress hidden" id="evProg"><div class="indet"></div><span></span></div>
+      <div id="evOut"></div>
+    </div>
+    <div class="card">
+      <h2>5. Export</h2>
+      <div class="row">
+        <button class="ghost" data-export="protected:png">Protected PNG</button>
+        <button class="ghost" data-export="protected:jpg">Protected JPEG</button>
+        <button class="ghost" data-export="clean:png">Metadata-cleaned only (no protection)</button>
+        <button class="ghost" data-verify="protected:png">Verify protected export metadata</button>
+        <button class="ghost" data-verify="clean:jpg">Verify cleaned JPEG metadata</button>
+      </div>
+      <pre id="exOut" class="small"></pre>
+      <div class="row"><button class="danger ghost" id="btnPsDel">Delete processed files (keep original)</button><button class="danger" id="btnPsDelAll">Delete everything incl. original</button></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Recipient watermark — check a copy <span class="badge" data-feature="watermark"></span></h2>
+    <p class="small">A random 8-character copy ID (no phone numbers or names) is hidden in the image; the recipient link is stored only on this laptop.</p>
+    <div class="row"><input id="wmRec" placeholder="Recipient label for a watermark-only copy"><button id="btnWmOnly">Make watermarked copy of current photo</button></div>
+    <div class="row"><input type="file" id="wmFile" accept="image/*"><button id="btnWmDecode">Check uploaded copy</button></div>
+    <div id="wmOut" class="small"></div>
+  </div>
+</details>
+</section>
+
+<!-- ============================================================ DOCS -->
+<section id="tab-docs" class="tab">
+  <div class="note">Compares a later copy with <b>your own trusted original</b>. It highlights visible differences. It does <b>not</b> verify government issuance, add an official signature, or prevent editing.</div>
+  <div class="grid2">
+    <div class="card">
+      <h2>Trusted originals <span class="badge" data-feature="documents"></span></h2>
+      <div class="row"><input id="docLabel" placeholder="Label, e.g. Marksheet 2025"><input type="file" id="docRef" accept="image/*"><button id="btnDocRef">Save as trusted original</button></div>
+      <div id="docList"></div>
+      <p class="small"><span class="badge" data-feature="pdf"></span> PDF &nbsp; <span class="badge" data-feature="ocr"></span> OCR text comparison</p>
+    </div>
+    <div class="card">
+      <h2>Compare a later copy</h2>
+      <div class="row"><select id="docSel"></select><input type="file" id="docCand" accept="image/*"></div>
+      <label>Sensitivity <input type="range" id="docSens" min="15" max="80" value="40"> <span id="docSensV">40</span> (lower = more sensitive)</label>
+      <button id="btnDocCmp">Compare</button>
+      <div id="docOut"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ STATUS -->
+<section id="tab-status" class="tab">
+  <div class="grid2">
+    <div class="card"><h2>Feature status</h2><table class="results" id="featTable"></table></div>
+    <div class="card">
+      <h2>System</h2><pre id="sysOut" class="small"></pre>
+      <h3>Experimental thresholds (speaker comparison)</h3>
+      <div class="row">
+        <label>"Similar" if score ≥ <input id="thSim" type="number" step="0.01" style="width:70px"></label>
+        <label>"Different" if score &lt; <input id="thDiff" type="number" step="0.01" style="width:70px"></label>
+        <label>Min speech (s) <input id="thMin" type="number" step="0.5" style="width:60px"></label>
+        <label>Min signal/noise (dB) <input id="thSnr" type="number" step="1" style="width:60px"></label>
+        <button id="btnTh">Save</button>
+      </div>
+      <p class="small muted">Not calibrated on a proper dataset. Scores in between are reported as "Unable to assess".</p>
+      <h3>Data</h3>
+      <p class="small">Everything is stored only in the <code>data/</code> folder on this laptop.</p>
+      <button class="danger" id="btnWipe">Delete ALL enrolments, recordings, photos, documents and watermark records</button>
+      <button class="ghost" id="btnUnload">Free GPU memory (unload image model)</button>
+    </div>
+  </div>
+</section>
+</main>
+<script src="/static/audio.js"></script>
+<script src="/static/app.js?v=16"></script>
+</body>
+</html>
